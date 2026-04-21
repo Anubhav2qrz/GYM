@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { getTrainers, getTrainer, createTrainer, updateTrainer, deleteTrainer, exportTrainers } = require('../controllers/trainerController');
+const { protect, admin } = require('../middleware/auth');
+router.get('/', getTrainers);
+router.get('/export', protect, admin, exportTrainers);
+router.get('/:id', getTrainer);
+router.post('/', protect, admin, createTrainer);
+router.put('/:id', protect, admin, updateTrainer);
+router.delete('/:id', protect, admin, deleteTrainer);
+module.exports = router;

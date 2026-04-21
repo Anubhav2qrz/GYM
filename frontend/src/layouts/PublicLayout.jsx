@@ -1,0 +1,19 @@
+import { Outlet } from 'react-router-dom';
+import Navbar from '../components/layout/Navbar';
+import Footer from '../components/layout/Footer';
+import { motion } from 'framer-motion';
+const PublicLayout = () => (
+  <div className="min-h-screen flex flex-col">
+    <Navbar />
+    <motion.main
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+      className="flex-1"
+    >
+      <Outlet />
+    </motion.main>
+    <Footer />
+  </div>
+);
+export default PublicLayout;

@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { markAttendance, getAttendance, getAttendanceStats, exportAttendance } = require('../controllers/attendanceController');
+const { protect, admin } = require('../middleware/auth');
+router.use(protect);
+router.post('/', markAttendance);
+router.get('/', getAttendance);
+router.get('/stats', getAttendanceStats);
+router.get('/export', admin, exportAttendance);
+module.exports = router;
